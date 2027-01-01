@@ -288,6 +288,14 @@ button.mx-name:active{color:var(--accent)}
   #viewer .vcap{font-size:13.5px}
   #viewer button{min-height:40px;min-width:44px;padding:5px 12px;font-size:15px}
 }
+
+/* floating back-to-main-page button */
+#homeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:200;
+  display:none;align-items:center;gap:8px;min-height:52px;padding:10px 20px;border:none;border-radius:999px;
+  background:var(--accent);color:var(--on-accent,#fff);font-size:16px;font-weight:800;letter-spacing:.3px;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
+#homeBtn.show{display:inline-flex}
+#homeBtn:active{transform:scale(.97)}
 </style>
 </head>
 <body id="top">
@@ -441,6 +449,8 @@ button.mx-name:active{color:var(--accent)}
   </div>
 
 </main>
+<button type="button" id="homeBtn" aria-label="Back to main page">&#8962; Main page</button>
+
 
 <div id="pdfViewer" role="dialog" aria-modal="true" aria-label="PDF viewer">
   <div class="pvbar"><span class="pvcap" id="pvCap"></span><span class="pvcount" id="pvCount"></span><button type="button" id="pvClose" aria-label="Close PDF viewer">✕ Close</button></div>
@@ -1133,6 +1143,28 @@ var SECTIONS={"bfast": {"name": "Club Breakfast", "count": 16}, "bowl": {"name":
 
   saveForOffline();
   route();
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('homeBtn');
+  var viewer=document.getElementById('viewer'), pdf=document.getElementById('pdfViewer'), scrollView=document.getElementById('scrollView');
+  function sync(){
+    var inside = document.body.classList.contains('reading') || (viewer&&viewer.classList.contains('open')) || (pdf&&pdf.classList.contains('open'));
+    btn.classList.toggle('show', !!inside);
+  }
+  btn.addEventListener('click', function(){
+    var pv=document.getElementById('pvClose'); if(pdf&&pdf.classList.contains('open')&&pv) pv.click();
+    var vc=document.getElementById('vclose'); if(viewer&&viewer.classList.contains('open')&&vc) vc.click();
+    var bb=document.getElementById('backBtn'); if(scrollView&&scrollView.classList.contains('open')&&bb) bb.click();
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    window.scrollTo(0,0);
+    sync();
+  });
+  var obs=new MutationObserver(sync);
+  [document.body, document.documentElement, viewer, pdf, scrollView].forEach(function(el){ if(el) obs.observe(el,{attributes:true,attributeFilter:['class']}); });
+  sync();
 })();
 </script>
 </body>
