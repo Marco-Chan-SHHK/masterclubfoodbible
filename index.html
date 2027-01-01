@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
+<!-- build 2027-01-02 full-fix v4 -->
 <title>Master Club Bible</title>
 <style>
 :root{
@@ -530,7 +531,7 @@ var SECTIONS={"bfast": {"name": "Club Breakfast", "count": 16}, "bowl": {"name":
      copies are refreshed in the background once they are a week old, so
      a newer bible still replaces them. A small status line under the
      section chips shows how much is saved. */
-  var OFFLINE_CACHE='mcb-pages-v2', OFFLINE_META='__mcb_saved_at__', WEEK_MS=7*24*60*60*1000;
+  var OFFLINE_CACHE='mcb-pages-v4', OFFLINE_META='__mcb_saved_at__', WEEK_MS=7*24*60*60*1000;
   var dlEl=document.getElementById('dlStatus');
   function offlineOK(){ try{ return 'caches' in window && !!window.caches; }catch(e){ return false; } }
   function setDlStatus(txt){
