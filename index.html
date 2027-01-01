@@ -131,7 +131,7 @@ a.pdf-btn:active{opacity:.75}
    Bowl Your Way dressings page ---------- */
 .mx-group{margin:26px 0 10px;padding:12px 16px;font-size:17px;font-weight:800;color:var(--on-accent,#fff);
   background:var(--accent);text-transform:uppercase;letter-spacing:.6px;border-radius:10px;
-  position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  position:sticky;top:var(--topbar-h,110px);z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .mx-group:first-of-type{margin-top:6px}
 .mx-row{padding:10px 14px 12px;border-top:1px solid var(--soft)}
 .mx-row:first-of-type{border-top:none}
@@ -298,6 +298,7 @@ button.mx-name:active{color:var(--accent)}
   box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
 #homeBtn.show{display:inline-flex}
 #homeBtn:active{transform:scale(.97)}
+#list-matrix{overflow:visible}
 </style>
 </head>
 <body id="top">
@@ -343,6 +344,7 @@ button.mx-name:active{color:var(--accent)}
 <div class="idx-block" id="list-matrix">
 <h3>Allergy Matrix <span class="idx-count">82 dishes</span></h3>
 <p class="idx-sub"><strong>Every dish except Bowl Your Way, with its allergens as printed on the bible page.</strong><br>Tap a dish name to open its page.</p>
+
 <p class="mx-group">Club Breakfast</p>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="bfast-p1">Eggs Any Style</button><span class="mx-pg">Club Breakfast · p.1</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Gluten</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="bfast-p2">The Continental Platter</button><span class="mx-pg">Club Breakfast · p.2</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Dairy</span><span class="badge">Gluten</span><span class="badge">Seeds</span></span></div>
@@ -360,6 +362,7 @@ button.mx-name:active{color:var(--accent)}
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="bfast-p14">Avocado Benedict &amp; Eggs Royale</button><span class="mx-pg">Club Breakfast · p.14</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Egg</span><span class="badge">Dairy</span><span class="badge">Fish</span><span class="badge">Gluten</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="bfast-p15">Truffle Baked Eggs</button><span class="mx-pg">Club Breakfast · p.15</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Egg</span><span class="badge">Dairy</span><span class="badge">Mushroom</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="bfast-p16">Turkish Eggs</button><span class="mx-pg">Club Breakfast · p.16</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Dairy</span><span class="badge">Egg</span><span class="badge">Citrus</span></span></div>
+
 <p class="mx-group">Jan Club</p>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p1">Smacked cucumber, sesame, chili oil, watermelon</button><span class="mx-pg">Jan Club · p.1</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Seeds</span><span class="badge">Mushroom</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p2">Baked Brie, Cherry Compote &amp; Crostini</button><span class="mx-pg">Jan Club · p.2</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Dairy</span><span class="badge">Honey</span></span></div>
@@ -388,23 +391,24 @@ button.mx-name:active{color:var(--accent)}
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p20">Chicken salad, Avocado, Parmesan, Cherry Tomatoes, croutons, toasted seeds, radish</button><span class="mx-pg">Jan Club · p.20</span></div><span class="mx-badges"><span class="badge">Seafood</span><span class="badge">Seeds</span><span class="badge">Gluten</span><span class="badge">Allium</span><span class="badge">Dairy</span><span class="badge">Egg</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p20">Dan Dan Mian</button><span class="mx-pg">Jan Club · p.20 · 2nd dish</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Soy</span><span class="badge">Gluten</span><span class="badge">Pork</span><span class="badge">Allium</span><span class="badge">Seeds</span><span class="badge">Seafood</span><span class="badge">Shellfish</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p21">9oz Rib Eye, béarnaise, fries</button><span class="mx-pg">Jan Club · p.21</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Allium</span><span class="badge">Dairy</span><span class="badge">Beef</span></span></div>
-<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p22">Baby Napa cabbage with minced garlic</button><span class="mx-pg">Jan Club · p.22</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span></span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span></span></div>
-<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p23">Stir-fried beef short ribs with black pepper sauce</button><span class="mx-pg">Jan Club · p.23</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Beef</span><span class="badge">Soy</span><span class="badge">Gluten</span><span class="badge">Seafood</span><span class="badge">Shellfish</span></span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Shellfish</span><span class="badge">Dairy</span><span class="badge">Egg</span><span class="badge">Allium</span></span></div>
+<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p22">Baby Napa cabbage with minced garlic</button><span class="mx-pg">Jan Club · p.22</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span></span></div>
+<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p23">Stir-fried beef short ribs with black pepper sauce</button><span class="mx-pg">Jan Club · p.23</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Beef</span><span class="badge">Soy</span><span class="badge">Gluten</span><span class="badge">Seafood</span><span class="badge">Shellfish</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p24">Mapo Tofu, Steamed rice</button><span class="mx-pg">Jan Club · p.24</span></div><span class="mx-badges"><span class="badge">Soy</span><span class="badge">Gluten</span><span class="badge">Allium</span><span class="badge">Seafood</span><span class="badge">Shellfish</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p24">Steamed three color eggs, century egg, salted egg, bonito flakes</button><span class="mx-pg">Jan Club · p.24 · 2nd dish</span></div><span class="mx-badges"><span class="badge">Seafood</span><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Egg</span></span></div>
-<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p25">Braised E-fu noodles with crabmeat</button><span class="mx-pg">Jan Club · p.25</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Seafood</span><span class="badge">Shellfish</span><span class="badge">Egg</span></span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Egg</span><span class="badge">Seafood</span><span class="badge">Shellfish</span></span></div>
+<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p25">Braised E-fu noodles with crabmeat</button><span class="mx-pg">Jan Club · p.25</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Seafood</span><span class="badge">Shellfish</span><span class="badge">Egg</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p26">Stir Fried Beef Short Rib, Pork Floss Chen Cun Rice Noodles</button><span class="mx-pg">Jan Club · p.26</span></div><span class="mx-badges"><span class="badge">Pork</span><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Allium</span><span class="badge">Beef</span></span></div>
-<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p27">Abalone chicken braised rice</button><span class="mx-pg">Jan Club · p.27</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Seafood</span><span class="badge">Shellfish</span><span class="badge">Soy</span><span class="badge">Gluten</span></span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Egg</span><span class="badge">Seafood</span><span class="badge">Gluten</span><span class="badge">Soy</span></span></div>
+<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p27">Abalone chicken braised rice</button><span class="mx-pg">Jan Club · p.27</span></div><span class="mx-badges"><span class="badge">Allium</span><span class="badge">Seafood</span><span class="badge">Shellfish</span><span class="badge">Soy</span><span class="badge">Gluten</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p28">Honey glaze BBQ Iberico Pork Char Siu</button><span class="mx-pg">Jan Club · p.28</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Pork</span><span class="badge">Soy</span><span class="badge">Allium</span><span class="badge">Honey</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p28">Half Soy Local Chicken, Ginger Green Onion Oil (Half)</button><span class="mx-pg">Jan Club · p.28 · 2nd dish</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Allium</span></span></div>
-<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p29">Lychee wood roasted duck, hoisin, pancakes, cucumber, spring onion (served three ways)</button><span class="mx-pg">Jan Club · p.29</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Allium</span></span></div>
-<span class="mx-badges"><span class="badge">Dairy</span><span class="badge">Allium</span><span class="badge">Gluten</span><span class="badge">Honey</span></span><p class="mx-note">Gluten is in the flatbread.</p></div>
+<div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dec-p29">Lychee wood roasted duck, hoisin, pancakes, cucumber, spring onion (served three ways)</button><span class="mx-pg">Jan Club · p.29</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Soy</span><span class="badge">Allium</span></span><p class="mx-note">Gluten is in the flatbread.</p></div>
+
 <p class="mx-group">Dessert</p>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dessert-p1">Banoffee Pie</button><span class="mx-pg">Dessert · p.1</span></div><span class="mx-badges"><span class="badge">Dairy</span><span class="badge">Gluten</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dessert-p1">Sticky Pudding, Vanilla Ice-cream, Salted Caramel</button><span class="mx-pg">Dessert · p.1</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Dairy</span><span class="badge">Egg</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dessert-p1">Panettone Bread and Butter Pudding</button><span class="mx-pg">Dessert · p.1</span></div><span class="mx-badges"><span class="badge">Dairy</span><span class="badge">Egg</span><span class="badge">Gluten</span><span class="badge">Alcohol</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dessert-p2">Grilled Pineapple, Coconut Rice Pudding</button><span class="mx-pg">Dessert · p.2</span></div><span class="mx-badges"><span class="badge">Honey</span><span class="badge">Seeds</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="dessert-p2">Seasonal Fruits Bowl</button><span class="mx-pg">Dessert · p.2</span></div><span class="mx-badges"><span class="badge none">None listed</span></span></div>
+
 <p class="mx-group">Winter Anchor</p>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p1">House challah bread, salted pollack roe butter, crispy garlic</button><span class="mx-pg">Winter Anchor · p.1</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Egg</span><span class="badge">Mushroom</span><span class="badge">Dairy</span><span class="badge">Seafood</span></span><p class="mx-note">Mushroom is in the house dust.</p></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p2">Oxtail croquette, perilla &amp; yuzu gremolata</button><span class="mx-pg">Winter Anchor · p.2</span></div><span class="mx-badges"><span class="badge">Gluten</span><span class="badge">Egg</span><span class="badge">Beef</span><span class="badge">Alcohol</span><span class="badge">Allium</span></span><p class="mx-note">Alcohol is cooked.</p></div>
@@ -431,26 +435,7 @@ button.mx-name:active{color:var(--accent)}
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p24">Burnt Honey Panna Cotta</button><span class="mx-pg">Winter Anchor · p.24</span></div><span class="mx-badges"><span class="badge">Dairy</span><span class="badge">Alcohol</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p25">Wood-fired pears, coconut yoghurt, red wine, crispy buckwheat</button><span class="mx-pg">Winter Anchor · p.25</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Alcohol</span></span></div>
 </div>
-  </div>
-
-  <!-- SCROLL VIEW : continuous feed of one bible -->
-  <div id="scrollView" aria-live="polite">
-    <div class="feed-bar">
-      <button type="button" class="backbtn" id="backBtn">← Back to all dishes</button>
-      <span class="feed-title" id="feedTitle"></span>
-    </div>
-    <p class="feed-hint">Keep scrolling to move through the dishes in order. Tap any picture to view it bigger — then keep scrolling there for the next dish, no need to close.</p>
-    <div id="feed"></div>
-    <div class="feed-end" id="feedEnd">
-      <p id="feedEndText"></p>
-      <div class="endbtns">
-        <button type="button" class="primary" id="nextBibleBtn"></button>
-        <button type="button" id="backBtn2">← Back to all dishes</button>
-      </div>
-    </div>
-  </div>
-
-</main>
+  </main>
 <button type="button" id="homeBtn" aria-label="Back to main page">&#8962; Main page</button>
 
 
@@ -1168,6 +1153,11 @@ var SECTIONS={"bfast": {"name": "Club Breakfast", "count": 16}, "bowl": {"name":
   [document.body, document.documentElement, viewer, pdf, scrollView].forEach(function(el){ if(el) obs.observe(el,{attributes:true,attributeFilter:['class']}); });
   sync();
 })();
+</script>
+
+<script>
+(function(){function fit(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--topbar-h',(h.offsetHeight+6)+'px');}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();setTimeout(fit,400);})();
 </script>
 </body>
 </html>
