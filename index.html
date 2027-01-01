@@ -435,7 +435,26 @@ button.mx-name:active{color:var(--accent)}
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p24">Burnt Honey Panna Cotta</button><span class="mx-pg">Winter Anchor · p.24</span></div><span class="mx-badges"><span class="badge">Dairy</span><span class="badge">Alcohol</span></span></div>
 <div class="mx-row"><div class="mx-head"><button type="button" class="mx-name" data-go="winter-p25">Wood-fired pears, coconut yoghurt, red wine, crispy buckwheat</button><span class="mx-pg">Winter Anchor · p.25</span></div><span class="mx-badges"><span class="badge">Egg</span><span class="badge">Alcohol</span></span></div>
 </div>
-  </main>
+  </div>
+
+  <!-- SCROLL VIEW : continuous feed of one bible -->
+  <div id="scrollView" aria-live="polite">
+    <div class="feed-bar">
+      <button type="button" class="backbtn" id="backBtn">← Back to all dishes</button>
+      <span class="feed-title" id="feedTitle"></span>
+    </div>
+    <p class="feed-hint">Keep scrolling to move through the dishes in order. Tap any picture to view it bigger — then keep scrolling there for the next dish, no need to close.</p>
+    <div id="feed"></div>
+    <div class="feed-end" id="feedEnd">
+      <p id="feedEndText"></p>
+      <div class="endbtns">
+        <button type="button" class="primary" id="nextBibleBtn"></button>
+        <button type="button" id="backBtn2">← Back to all dishes</button>
+      </div>
+    </div>
+  </div>
+
+</main>
 <button type="button" id="homeBtn" aria-label="Back to main page">&#8962; Main page</button>
 
 
